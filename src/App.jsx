@@ -152,13 +152,20 @@ function Journey() {
   </div></section>
 }
 
+function CertThumb({ cert }) {
+  const [failed, setFailed] = useState(false)
+  const src = cert.image || (!isPdf(cert.file) ? cert.file : '')
+  if (!src || failed) return <div className="cert-pdf"><FileText size={34}/><span>{isPdf(cert.file) ? 'PDF' : 'CERTIFICATE'}</span></div>
+  return <img src={src} alt="" loading="lazy" onError={() => setFailed(true)}/>
+}
+
 function Certificates({ onOpen }) {
   return <section id="certificates" className="section container">
     <Reveal><SectionHeading number="05" kicker="CERTIFICATIONS" title={<>Proof of learning,<br/><span className="muted">click to view.</span></>}/></Reveal>
-    <div className="cert-grid">{certificates.map((c, i) => <Reveal key={c.id} delay={i * .08}>
+    <div className="cert-grid">{certificates.map((c, i) => <Reveal key={c.id} className="cert-cell" delay={i * .08}>
       <button className="cert-card" onClick={() => onOpen(c.id)} aria-label={`View ${c.title} certificate`}>
         <div className="cert-thumb">
-          {isPdf(c.file) ? <div className="cert-pdf"><FileText size={34}/><span>PDF</span></div> : <img src={c.file} alt="" loading="lazy"/>}
+          <CertThumb cert={c}/>
           <span className="cert-view"><Eye size={15}/> View certificate</span>
         </div>
         <div className="cert-info"><small>{c.issuer}{c.date && ` · ${c.date}`}</small><strong>{c.title}</strong>{c.description && <p>{c.description}</p>}</div>

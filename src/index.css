@@ -32,15 +32,36 @@
 
 /* ---- Achievement popup (centered) ---- */
 .ach-backdrop{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:20px;background:rgba(5,10,17,.78);backdrop-filter:blur(6px)}
-.ach-modal{position:relative;width:min(520px,100%);padding:30px;background:#142235;border:1px solid rgba(99,213,139,.35);border-radius:10px;box-shadow:0 30px 80px #000a}
+.ach-modal{position:relative;max-height:calc(100vh - 40px);overflow-y:auto;overflow-x:hidden;width:min(540px,100%);padding:30px;background:#142235;border:1px solid rgba(99,213,139,.35);border-radius:10px;box-shadow:0 30px 80px #000a}
 .ach-close{position:absolute;top:14px;right:14px;width:30px;height:30px;display:grid;place-items:center;background:none;border:0;border-radius:4px;color:#8fa0b1;cursor:pointer}.ach-close:hover{color:#fff;background:rgba(255,255,255,.08)}
 .ach-head{display:flex;align-items:center;gap:8px;font:10px 'DM Mono',monospace;letter-spacing:1.5px;color:var(--green)}.ach-live{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:blink 1.6s infinite}
 .ach-title{font-size:28px;line-height:1.2;letter-spacing:-1.2px;margin:16px 0 22px;font-weight:800}
-.ach-list{display:grid;gap:12px}
-.ach-item{display:flex;gap:16px;align-items:center;padding:18px;background:#0f1c2d;border:1px solid var(--line);border-radius:6px}
-.ach-icon{flex:none;width:44px;height:44px;border-radius:6px;background:rgba(99,213,139,.12);color:var(--green);display:grid;place-items:center}
-.ach-item div{display:grid;gap:3px}.ach-item strong{font-size:17px}.ach-item div>span{font-size:12px;font-weight:700;color:var(--green)}.ach-item p{margin:2px 0 0;font-size:11px;color:#a3afbd}
 .ach-actions{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
 .cert-info p{margin:4px 0 0;font-size:11px;line-height:1.7;color:#9eacbb}
 .cert-modal-desc{margin:4px 0 0;font-size:11px;line-height:1.6;color:#9eacbb;font-weight:400}
 @media(max-width:700px){.ach-modal{padding:24px 20px}.ach-title{font-size:23px}}
+
+/* ---- 3D achievements timeline ---- */
+.ach-timeline{position:relative;perspective:1100px;perspective-origin:50% 30%;display:grid;gap:22px;padding:4px 0 4px 40px}
+.ach-line{position:absolute;left:11px;top:10px;bottom:10px;width:2px;border-radius:2px;background:linear-gradient(180deg,rgba(99,213,139,.7),rgba(99,213,139,.12));overflow:hidden}
+.ach-line:after{content:"";position:absolute;left:0;right:0;height:60px;background:linear-gradient(180deg,transparent,#b9f5cd,transparent);animation:achflow 2.8s linear infinite}
+@keyframes achflow{from{top:-60px}to{top:100%}}
+.ach-event{position:relative;transform-style:preserve-3d}
+.ach-node{position:absolute;left:-39px;top:20px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#0f1c2d;border:2px solid var(--green);color:var(--green);box-shadow:0 0 0 5px rgba(99,213,139,.12),0 0 18px rgba(99,213,139,.5);transform:translateZ(30px)}
+.ach-card{display:grid;gap:4px;padding:18px 20px;border-radius:8px;border:1px solid rgba(99,213,139,.22);background:linear-gradient(145deg,#182b42,#0f1c2d);transform:rotateY(-12deg) rotateX(4deg);transform-origin:left center;transform-style:preserve-3d;box-shadow:16px 22px 34px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.06);transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s,border-color .3s}
+.ach-event:hover .ach-card{transform:rotateY(0) rotateX(0) translateZ(18px);border-color:rgba(99,213,139,.55);box-shadow:0 24px 44px rgba(0,0,0,.45)}
+.ach-card small{font:9px 'DM Mono',monospace;letter-spacing:1.5px;color:var(--green)}
+.ach-card strong{font-size:22px;letter-spacing:-.6px;transform:translateZ(14px)}
+.ach-card em{font-style:normal;font-size:11px;font-weight:800;color:#0d1c21;background:var(--green);width:fit-content;padding:3px 8px;border-radius:3px;margin:2px 0}
+.ach-card span{font-size:12px;font-weight:700;color:#d6dee6}
+.ach-card p{margin:2px 0 0;font-size:11px;line-height:1.7;color:#a3afbd}
+@media(max-width:700px){.ach-timeline{padding-left:34px}.ach-node{left:-33px}.ach-card{transform:rotateY(-7deg) rotateX(2deg)}.ach-card strong{font-size:19px}}
+
+/* equal-size certificate cards */
+.cert-grid{align-items:stretch}
+.cert-cell{display:flex}
+.cert-card{display:flex;flex-direction:column;height:100%}
+.cert-thumb{flex:none}
+.cert-info{flex:1;align-content:start}
+.cert-info p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cert-thumb img{object-fit:contain;background:#0d1724}

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Download, ExternalLink, Trophy, X, ArrowUpRight, BadgeCheck } from 'lucide-react'
+import { Download, ExternalLink, Trophy, X, BadgeCheck } from 'lucide-react'
 import { achievements, certificates } from './data'
 
 const STORAGE_KEY = 'achievement-popup-dismissed'
@@ -38,15 +38,20 @@ export function AchievementPopup() {
         <button className="ach-close" aria-label="Close" onClick={close}><X size={16}/></button>
         <div className="ach-head"><span className="ach-live"/> RECENT ACHIEVEMENTS</div>
         <h3 className="ach-title">Placed through <span className="gradient-text">campus placements.</span></h3>
-        <div className="ach-list">
-          {achievements.map(a => <div key={a.id} className="ach-item">
-            <span className="ach-icon"><Trophy size={20}/></span>
-            <div><strong>{a.company}</strong><span>{a.role}</span><p>{a.text}</p></div>
-          </div>)}
-        </div>
-        <div className="ach-actions">
-          <a className="button button-primary" href="#certificates" onClick={close}>View  Offer letter <ArrowUpRight size={15}/></a>
-          <a className="button button-ghost" href="#contact" onClick={close}>Contact me</a>
+        <div className="ach-timeline">
+          <span className="ach-line"/>
+          {achievements.map((a, i) => <motion.div key={a.id} className="ach-event"
+            initial={{ opacity: 0, rotateX: -55, z: -140, y: 30 }} animate={{ opacity: 1, rotateX: 0, z: 0, y: 0 }}
+            transition={{ delay: .35 + i * .3, duration: .8, ease: [0.22, 1, 0.36, 1] }}>
+            <span className="ach-node"><Trophy size={11}/></span>
+            <div className="ach-card">
+              <small>{a.date}</small>
+              <strong>{a.company}</strong>
+              <em>{a.status}</em>
+              <span>{a.role}</span>
+              <p>{a.text}</p>
+            </div>
+          </motion.div>)}
         </div>
       </motion.div>
     </motion.div>}

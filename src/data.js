@@ -88,8 +88,16 @@ export const skills = [
 
 // Recent achievements — shown in the popup recruiters see when the site loads.
 export const achievements = [
-  { id: 'cognizant', company: 'Cognizant', role: 'Graduate Engineer Trainee (GET)', text: 'Selected through college campus placements.' },
-  { id: 'ltm', company: 'LTM', role: 'Graduate Engineer Trainee (GET)', text: 'Selected through college campus placements.' },
+  {
+    id: 'cognizant', date: '13 OCT 2026', company: 'Cognizant', status: 'Offer letter received',
+    role: 'Graduate Engineer Trainee (GET)',
+    text: 'Received my offer letter through college campus placements.',
+  },
+  {
+    id: 'ltm', date: '13 OCT 2026', company: 'LTM', status: 'Selected',
+    role: 'Graduate Engineer Trainee (GET)',
+    text: 'The campus placement team confirmed my selection.',
+  },
 ]
 
 // Certificates — click a card on the site to open the real file.
@@ -102,7 +110,8 @@ export const certificates = [
     issuer: 'Wipro TalentNext',
     date: 'Jul – Oct 2026',
     description: 'Gained foundational knowledge of Python programming and Data Science concepts through structured technical training.',
-    file: '/certificates/wipro-data-science-python.svg', // ← replace with your PDF
+    image: '/certificates/wipro.png', // card picture (your own image)
+    file: '/certificates/wipro_certification.pdf', // opens when clicked
     verifyUrl: '',
   },
   {
@@ -111,7 +120,8 @@ export const certificates = [
     issuer: 'AWS Academy',
     date: 'Oct 2026',
     description: '12 hours of Generative AI Foundations training, with a Credly digital badge.',
-    file: '/certificates/aws-genai-foundations.svg', // ← replace with your PDF
+    image: '/certificates/aws.png',
+    file: '/certificates/AWSAcademy12NEW20261003-20-kvpaf.pdf',
     verifyUrl: '',
   },
   {
@@ -120,7 +130,8 @@ export const certificates = [
     issuer: 'Apna College',
     date: '',
     description: '',
-    file: '/certificates/apna-college-web-dev.svg', // ← replace with your PDF
+    image: '/certificates/apna.png',
+    file: '/certificates/apna-web-development.pdf',
     verifyUrl: '',
   },
 ]
