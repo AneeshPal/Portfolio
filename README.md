@@ -54,3 +54,9 @@ Portfolio content was prepared from the resume you attached and details previous
 4. Build command: `npm run build`
 5. Output directory: `dist`
 6. Deploy.
+
+## Achievements pop-up & certificates
+
+- Edit `achievements` and `certificates` in `src/data.js`.
+- Put your real certificate files (PDF / PNG / JPG / WEBP) in `public/certificates/`, then change the `file` path of each entry in `src/data.js`. The two `.svg` files there are placeholders - delete them after replacing.
+- The pop-up appears 2.5s after load and stays dismissed for the browser session.
