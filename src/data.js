@@ -94,7 +94,7 @@ export const achievements = [
     text: 'Received my offer letter through college campus placements.',
   },
   {
-    id: 'ltm', date: '13 OCT 2026', company: 'LTM', status: 'Selected',
+    id: 'ltm', date: '04 NOV 2026', company: 'LTM', status: 'Selected',
     role: 'Graduate Engineer Trainee (GET)',
     text: 'The campus placement team confirmed my selection.',
   },
