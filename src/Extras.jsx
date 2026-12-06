@@ -45,7 +45,7 @@ export function AchievementPopup() {
           </div>)}
         </div>
         <div className="ach-actions">
-          <a className="button button-primary" href="#certificates" onClick={close}>View certificates <ArrowUpRight size={15}/></a>
+          <a className="button button-primary" href="#certificates" onClick={close}>View  Offer letter <ArrowUpRight size={15}/></a>
           <a className="button button-ghost" href="#contact" onClick={close}>Contact me</a>
         </div>
       </motion.div>
