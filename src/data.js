@@ -86,30 +86,32 @@ export const skills = [
   { group: 'TOOLS & CORE', items: ['Docker', 'CI/CD', 'Git', 'GitHub', 'DSA', 'OOP', 'DBMS', 'Computer Networks'] },
 ]
 
-// ---------------------------------------------------------------
-// Recent achievements — shown in the rotating pop-up card.
-// `certId` (optional) links to an entry in `certificates` below,
-// so the pop-up gets a "View certificate" button.
-// ---------------------------------------------------------------
+// Recent achievements — shown in the popup recruiters see when the site loads.
 export const achievements = [
-  { id: 'aws', tag: 'OCT 2026', title: 'AWS Academy Graduate', text: 'Completed Generative AI Foundations — 12 hours of training with a Credly digital badge.', icon: 'award', certId: 'aws-genai' },
-  { id: 'bwi', tag: 'HACKATHON', title: 'Top 5,000 · Build with India', text: 'Ranked among the top 5,000 teams out of 25,000+ participants.', icon: 'trophy' },
-  { id: 'dsa', tag: 'CONTINUOUS', title: '550+ DSA problems solved', text: 'Consistent problem solving across LeetCode and GeeksforGeeks.', icon: 'code' },
+  { id: 'cognizant', company: 'Cognizant', role: 'Graduate Engineer Trainee (GET)', text: 'Selected through college campus placements.' },
+  { id: 'ltm', company: 'LTM', role: 'Graduate Engineer Trainee (GET)', text: 'Selected through college campus placements.' },
 ]
 
-// ---------------------------------------------------------------
 // Certificates — click a card on the site to open the real file.
 // 1. Put your real file in /public/certificates/ (PDF, PNG, JPG or WEBP).
-// 2. Set `file` below to match its name. Done.
-// `verifyUrl` is optional (Credly / issuer verification link).
-// ---------------------------------------------------------------
+// 2. Change `file` to match its name (e.g. '/certificates/wipro-data-science-python.pdf').
 export const certificates = [
+  {
+    id: 'wipro-ds-python',
+    title: 'Data Science with Python',
+    issuer: 'Wipro TalentNext',
+    date: 'Jul – Oct 2026',
+    description: 'Gained foundational knowledge of Python programming and Data Science concepts through structured technical training.',
+    file: '/certificates/wipro-data-science-python.svg', // ← replace with your PDF
+    verifyUrl: '',
+  },
   {
     id: 'aws-genai',
     title: 'Generative AI Foundations',
     issuer: 'AWS Academy',
     date: 'Oct 2026',
-    file: '/certificates/aws-genai-foundations.svg', // ← replace with your real file, e.g. .pdf or .png
+    description: '12 hours of Generative AI Foundations training, with a Credly digital badge.',
+    file: '/certificates/aws-genai-foundations.svg', // ← replace with your PDF
     verifyUrl: '',
   },
   {
@@ -117,7 +119,8 @@ export const certificates = [
     title: 'Web Development Certification',
     issuer: 'Apna College',
     date: '',
-    file: '/certificates/apna-college-web-dev.svg', // ← replace with your real file
+    description: '',
+    file: '/certificates/apna-college-web-dev.svg', // ← replace with your PDF
     verifyUrl: '',
   },
 ]

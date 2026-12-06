@@ -161,7 +161,7 @@ function Certificates({ onOpen }) {
           {isPdf(c.file) ? <div className="cert-pdf"><FileText size={34}/><span>PDF</span></div> : <img src={c.file} alt="" loading="lazy"/>}
           <span className="cert-view"><Eye size={15}/> View certificate</span>
         </div>
-        <div className="cert-info"><small>{c.issuer}{c.date && ` · ${c.date}`}</small><strong>{c.title}</strong></div>
+        <div className="cert-info"><small>{c.issuer}{c.date && ` · ${c.date}`}</small><strong>{c.title}</strong>{c.description && <p>{c.description}</p>}</div>
       </button>
     </Reveal>)}</div>
   </section>
@@ -190,7 +190,7 @@ export default function App() {
   const [activeCert, setActiveCert] = useState(null)
   const closeCert = useCallback(() => setActiveCert(null), [])
   return <><Navbar/><main><Hero/><About/><Skills/><Projects/><Journey/><Certificates onOpen={setActiveCert}/><Contact/></main><Footer/>
-    <AchievementPopup onOpenCert={setActiveCert}/>
+    <AchievementPopup/>
     <CertificateModal certId={activeCert} onClose={closeCert}/>
   </>
 }
