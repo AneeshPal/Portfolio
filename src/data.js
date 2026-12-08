@@ -120,7 +120,7 @@ export const certificates = [
     issuer: 'AWS Academy',
     date: 'Oct 2026',
     description: '12 hours of Generative AI Foundations training, with a Credly digital badge.',
-    image: '/certificates/aws.png',
+    image: '/certificates/aws_certificate.png',
     file: '/certificates/AWSAcademy12NEW20261003-20-kvpaf.pdf',
     verifyUrl: '',
   },
