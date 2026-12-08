@@ -37,7 +37,7 @@ export function AchievementPopup() {
         transition={{ duration: .45, ease: [0.22, 1, 0.36, 1] }}>
         <button className="ach-close" aria-label="Close" onClick={close}><X size={16}/></button>
         <div className="ach-head"><span className="ach-live"/> RECENT ACHIEVEMENTS</div>
-        <h3 className="ach-title">Placed through <span className="gradient-text">campus placements.</span></h3>
+        <h3 className="ach-title">Placed through <span className="gradient-text">campus drives.</span></h3>
         <div className="ach-timeline">
           <span className="ach-line"/>
           {achievements.map((a, i) => <motion.div key={a.id} className="ach-event"

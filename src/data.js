@@ -1,12 +1,11 @@
-// Update project repository/demo URLs here when you have the exact links.
+
 export const profile = {
   name: 'Aneesh Pal',
   email: 'aneeshpal2308@gmail.com',
   phone: '+91-7880477112',
   github: 'https://github.com/AneeshPal',
   linkedin: 'https://linkedin.com/in/aneesh-pal-b84014312',
-  // Replace this with your exact LeetCode profile URL when available.
-  leetcode: 'https://leetcode.com/',
+  leetcode: 'https://leetcode.com/u/Aneesh_Pal/',
   resume: '/resume.pdf',
 }
 
@@ -82,27 +81,26 @@ export const skills = [
   { group: 'FRONTEND', items: ['HTML5', 'CSS3', 'Tailwind CSS', 'React.js'] },
   { group: 'BACKEND', items: ['Node.js', 'Express.js', 'REST APIs', 'Socket.io'] },
   { group: 'DATABASES', items: ['MongoDB', 'MySQL'] },
-  { group: 'AI / LLM', items: ['OpenAI API', 'LangChain', 'Streamlit'] },
-  { group: 'TOOLS & CORE', items: ['Docker', 'CI/CD', 'Git', 'GitHub', 'DSA', 'OOP', 'DBMS', 'Computer Networks'] },
+  { group: 'AI / LLM', items: ['OpenAI API', 'LangChain', 'LangGraph','Streamlit'] },
+  { group: 'TOOLS ', items: ['Docker', 'CI/CD', 'Git', 'GitHub', 'LangSmith'] },
+  { group: 'CORE', items: [ 'DSA','OOP', 'DBMS', 'Computer Networks']},
 ]
 
-// Recent achievements — shown in the popup recruiters see when the site loads.
+// Recent achievements 
 export const achievements = [
   {
-    id: 'cognizant', date: '13 OCT 2026', company: 'Cognizant', status: 'Offer letter received',
+    id: 'cognizant', date: '13 OCT 2026', company: 'Cognizant', status: 'Letter Of Intent received',
     role: 'Graduate Engineer Trainee (GET)',
-    text: 'Received my offer letter through college campus placements.',
+    text: 'On Campus Drive.',
   },
   {
-    id: 'ltm', date: '04 NOV 2026', company: 'LTM', status: 'Selected',
+    id: 'ltm', date: '04 DEC 2026', company: 'LTM', status: 'Selected',
     role: 'Graduate Engineer Trainee (GET)',
-    text: 'The campus placement team confirmed my selection.',
+    text: 'On Campus Drive.',
   },
 ]
 
-// Certificates — click a card on the site to open the real file.
-// 1. Put your real file in /public/certificates/ (PDF, PNG, JPG or WEBP).
-// 2. Change `file` to match its name (e.g. '/certificates/wipro-data-science-python.pdf').
+
 export const certificates = [
   {
     id: 'wipro-ds-python',
@@ -129,7 +127,7 @@ export const certificates = [
     title: 'Web Development Certification',
     issuer: 'Apna College',
     date: '',
-    description: '',
+    description: 'Completed MERN Stack Course',
     image: '/certificates/web_development_certificate.png',
     file: '/certificates/apna-web-development.pdf',
     verifyUrl: '',
