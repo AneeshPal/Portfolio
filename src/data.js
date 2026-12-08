@@ -110,8 +110,8 @@ export const certificates = [
     issuer: 'Wipro TalentNext',
     date: 'Jul – Oct 2026',
     description: 'Gained foundational knowledge of Python programming and Data Science concepts through structured technical training.',
-    image: '/certificates/wipro.png', // card picture (your own image)
-    file: '/certificates/wipro_certification.pdf', // opens when clicked
+    image: '/certificates/wipro_dataScience_certificate.png', 
+    file: '/certificates/wipro_certification.pdf', 
     verifyUrl: '',
   },
   {
@@ -130,7 +130,7 @@ export const certificates = [
     issuer: 'Apna College',
     date: '',
     description: '',
-    image: '/certificates/apna.png',
+    image: '/certificates/web_development_certificate.png',
     file: '/certificates/apna-web-development.pdf',
     verifyUrl: '',
   },
